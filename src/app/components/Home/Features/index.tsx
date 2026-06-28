@@ -16,7 +16,7 @@ const Features = () => {
         const res = await fetch('/api/data')
         if (!res.ok) throw new Error('Failed to fetch')
         const data = await res.json()
-        setFeatures(data.FeaturesData)
+        setFeatures(data.ServicesData)
       } catch (error) {
         console.error('Error fetching services:', error)
       } finally {
@@ -27,14 +27,14 @@ const Features = () => {
   }, [])
 
   return (
-    <section id='features'>
+    <section id='services'>
       <div className='container'>
         <div className='text-center mb-14'>
           <p className='text-primary text-lg font-normal tracking-widest uppercase'>
-            Why Choose Us
+            Layanan Kami
           </p>
           <h2 className='font-semibold lg:max-w-60% mx-auto mt-3'>
-            Experience More Than Just a Meal
+            Solusi Pengelasan Profesional untuk Kebutuhan Anda
           </h2>
         </div>
         <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-y-28 gap-x-6 mt-24'>
