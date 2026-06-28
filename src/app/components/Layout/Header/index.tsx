@@ -98,7 +98,7 @@ const Header: React.FC = () => {
           <div className='flex items-center gap-2 lg:gap-3'>
             <Link
               href='#'
-              className='text-lg font-medium hover:text-primary hidden xl:block'>
+              className='text-lg font-medium hover:text-primary hidden lg:block'>
               <Icon
                 icon='solar:phone-bold'
                 className='text-primary text-3xl lg:text-2xl inline-block me-2'

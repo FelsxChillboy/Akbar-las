@@ -27,7 +27,7 @@ const Footer: FC = () => {
     <footer className='pt-8'>
       <div className='container'>
         <div className='grid grid-cols-1 sm:grid-cols-6 lg:gap-20 md:gap-24 sm:gap-12 gap-12 pb-10'>
-          <div className='col-span-2'>
+          <div className='sm:col-span-6 md:col-span-2'>
             <Logo />
             <p className='text-sm font-medium text-grey my-5 max-w-70%'>
               Bengkel las terpercaya sejak 2008. Ahli dalam Las SMAW, Las MIG/MAG, serta perbaikan dan perawatan komponen logam. Kepuasan pelanggan adalah prioritas kami.
@@ -65,10 +65,10 @@ const Footer: FC = () => {
               </Link>
             </div>
           </div>
-          <div className='col-span-2'>
-            <div className='flex gap-20'>
+          <div className='sm:col-span-6 md:col-span-2'>
+            <div className='flex flex-col sm:flex-row gap-6 sm:gap-12'>
               {footerlink.map((product, i) => (
-                <div key={i} className='group relative col-span-2'>
+                <div key={i} className='group relative flex-1'>
                   <p className='text-black text-xl font-semibold mb-9'>
                     {product.section}
                   </p>
@@ -87,12 +87,12 @@ const Footer: FC = () => {
               ))}
             </div>
           </div>
-          <div className='col-span-2 sm:col-span-6 md:col-span-2'>
+          <div className='sm:col-span-6 md:col-span-2'>
             <div className='flex flex-col gap-5'>
               <div className='flex'>
                 <Icon
                   icon='solar:point-on-map-perspective-bold'
-                  className='text-primary text-3xl lg:text-2xl inline-block me-2'
+                  className='text-primary text-3xl lg:text-2xl inline-block me-2 shrink-0'
                 />
                 <p className='text-black text-base'>
                   Jl. Raya Las No. 123, Jakarta
@@ -102,7 +102,7 @@ const Footer: FC = () => {
                 <div className='flex'>
                   <Icon
                     icon='solar:phone-bold'
-                    className='text-primary text-3xl lg:text-2xl inline-block me-2'
+                    className='text-primary text-3xl lg:text-2xl inline-block me-2 shrink-0'
                   />
                   <p className='text-black/60 hover:text-black text-base'>
                     +62 877-2634-729
@@ -113,7 +113,7 @@ const Footer: FC = () => {
                 <div className='flex'>
                   <Icon
                     icon='solar:mailbox-bold'
-                    className='text-primary text-3xl lg:text-2xl inline-block me-2'
+                    className='text-primary text-3xl lg:text-2xl inline-block me-2 shrink-0'
                   />
                   <p className='text-black/60 hover:text-black text-base'>
                     bengkelakbarlas@gmail.com

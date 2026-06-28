@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const NotFound = () => {
   return (
-    <section className="bg-white pt-8 pb-20">
+    <section className="bg-white pt-8 pb-20 overflow-hidden">
       <div className="container mx-auto">
         <div className="-mx-4 flex flex-wrap items-center">
           <div className="w-full px-4 md:w-5/12 lg:w-6/12">
@@ -12,11 +12,10 @@ const NotFound = () => {
               <Image
                 src="/images/404.svg"
                 alt="image"
-                width={0}
-                height={0}
-                layout="responsive"
+                width={357}
+                height={330}
                 quality={100}
-                className="mx-auto max-w-full"
+                className="mx-auto w-full h-auto"
               />
             </div>
           </div>
@@ -29,6 +28,7 @@ const NotFound = () => {
                   viewBox="0 0 327 132"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  className="w-full max-w-[327px] h-auto"
                 >
                   <mask
                     id="path-1-outside-1_2014_12631"

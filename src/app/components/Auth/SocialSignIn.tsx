@@ -3,7 +3,7 @@ import React from 'react'
 const SocialSignIn = () => {
   return (
     <>
-      <div className='flex gap-4'>
+      <div className='flex flex-col sm:flex-row gap-4'>
         <button className='flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 border border-gray-200 text-black hover:bg-neutral-100 hover:cursor-pointer'>
           Sign In
           <svg

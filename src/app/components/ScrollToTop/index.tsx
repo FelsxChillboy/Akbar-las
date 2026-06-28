@@ -38,7 +38,7 @@ export default function ScrollToTop() {
             'https://wa.me/6287772634729?text=Halo%20saya%20ingin%20bertanya%20tentang%20jasa%20las'
           }
           target='_blank'
-          className='hidden lg:block bg-primary text-white hover:bg-darkmode text-sm px-4 py-3.5 leading-none rounded-lg font-medium text-nowrap'>
+          className='bg-primary text-white hover:bg-darkmode text-xs sm:text-sm px-3 sm:px-4 py-3 leading-none rounded-lg font-medium text-nowrap'>
           <Icon
             icon='ph:whatsapp-logo'
             className='text-white text-l inline-block me-2'

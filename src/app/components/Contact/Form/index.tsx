@@ -81,7 +81,7 @@ const ContactForm = () => {
         <h2 className='mb-9 font-bold tracking-tight text-center'>
           Konsultasi & Pemesanan
         </h2>
-        <div className='relative border px-6 py-2 rounded-3xl'>
+        <div className='relative border p-4 sm:px-6 sm:py-2 rounded-3xl'>
           <form
             onSubmit={handleSubmit}
             className='flex flex-wrap w-full m-auto justify-between'>
@@ -194,9 +194,9 @@ const ContactForm = () => {
             </div>
           </form>
           {showThanks && (
-            <div className='text-white bg-primary rounded-full px-4 text-lg mb-4.5 mt-3 absolute flex items-center gap-2'>
-              Terima kasih! Pesanan Anda akan segera kami proses. Tim kami akan menghubungi Anda.
-              <div className='w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent'></div>
+            <div className='text-white bg-primary rounded-lg px-4 py-3 text-sm sm:text-base fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-md z-50 flex items-center gap-2 shadow-lg'>
+              Terima kasih! Pesanan Anda akan segera kami proses.
+              <div className='w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent shrink-0'></div>
             </div>
           )}
         </div>
