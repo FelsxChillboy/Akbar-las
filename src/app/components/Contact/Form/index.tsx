@@ -7,10 +7,9 @@ const ContactForm = () => {
     fullname: '',
     email: '',
     phnumber: '',
-    outlet: '',
-    time: '',
-    people: '',
-    Message: '',
+    service: '',
+    waktu: '',
+    deskripsi: '',
   })
   const [submitted, setSubmitted] = useState(false)
   const [showThanks, setShowThanks] = useState(false)
@@ -34,10 +33,9 @@ const ContactForm = () => {
     formData.fullname = ''
     formData.email = ''
     formData.phnumber = ''
-    formData.outlet = ''
-    formData.time = ''
-    formData.people = ''
-    formData.Message = ''
+    formData.service = ''
+    formData.waktu = ''
+    formData.deskripsi = ''
   }
   const handleSubmit = async (e: any) => {
     e.preventDefault()
@@ -47,13 +45,12 @@ const ContactForm = () => {
       method: 'POST',
       headers: { 'Content-type': 'application/json' },
       body: JSON.stringify({
-        FullName: formData.fullname,
+        NamaLengkap: formData.fullname,
         Email: formData.email,
-        PhoneNo: formData.phnumber,
-        Outlet: formData.outlet,
-        Time: formData.time,
-        People: formData.people,
-        Message: formData.Message,
+        NomorWA: formData.phnumber,
+        Layanan: formData.service,
+        WaktuPengerjaan: formData.waktu,
+        Deskripsi: formData.deskripsi,
       }),
     })
       .then((response) => response.json())
@@ -76,13 +73,13 @@ const ContactForm = () => {
       })
   }
   return (
-    <section id='reserve' className='scroll-mt-20'>
+    <section id='contact' className='scroll-mt-20'>
       <div className='container'>
         <p className='text-primary text-lg font-normal mb-3 tracking-widest uppercase text-center'>
-            reservation
+            Hubungi Kami
           </p>
         <h2 className='mb-9 font-bold tracking-tight text-center'>
-          Dine With Us
+          Konsultasi & Pemesanan
         </h2>
         <div className='relative border px-6 py-2 rounded-3xl'>
           <form
@@ -91,7 +88,7 @@ const ContactForm = () => {
             <div className='sm:flex gap-6 w-full'>
               <div className='mx-0 my-2.5 flex-1'>
                 <label htmlFor='fname' className='pb-3 inline-block text-base'>
-                  Full Name
+                  Nama Lengkap
                 </label>
                 <input
                   id='fname'
@@ -99,13 +96,13 @@ const ContactForm = () => {
                   name='fullname'
                   value={formData.fullname}
                   onChange={handleChange}
-                  placeholder='John Doe'
+                  placeholder='Masukkan nama lengkap'
                   className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
                 />
               </div>
               <div className='mx-0 my-2.5 flex-1'>
                 <label htmlFor='email' className='pb-3 inline-block text-base'>
-                  Email Address
+                  Email
                 </label>
                 <input
                   id='email'
@@ -113,7 +110,7 @@ const ContactForm = () => {
                   name='email'
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder='john.doe@example.com'
+                  placeholder='email@example.com'
                   className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
                 />
               </div>
@@ -121,13 +118,13 @@ const ContactForm = () => {
                 <label
                   htmlFor='Phnumber'
                   className='pb-3 inline-block text-base'>
-                  Phone Number
+                  Nomor WA
                 </label>
                 <input
                   id='Phnumber'
                   type='tel'
                   name='phnumber'
-                  placeholder='+1234567890'
+                  placeholder='08xxxxxxxxxx'
                   value={formData.phnumber}
                   onChange={handleChange}
                   className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
@@ -136,66 +133,51 @@ const ContactForm = () => {
             </div>
             <div className='sm:flex gap-6 w-full'>              
               <div className='mx-0 my-2.5 flex-1'>
-                <label htmlFor='email' className='pb-3 inline-block text-base'>
-                  Outlet
+                <label htmlFor='service' className='pb-3 inline-block text-base'>
+                  Layanan
                 </label>
                 <select
-                  name='outlet'
-                  id='outlet'
-                  value={formData.outlet}
+                  name='service'
+                  id='service'
+                  value={formData.service}
                   onChange={handleChange}
                   className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'>
-                  <option value=''>Choose the Outlet</option>
-                  <option value='Downtown LA'>Downtown LA</option>
-                  <option value='Hollywood'>Hollywood</option>
-                  <option value='West Hollywood'>West Hollywood</option>
-                  <option value='Beverly Hills'>Beverly Hills</option>
-                  <option value='Santa Monica'>Santa Monica</option>
-                  <option value='Venice Beach'>Venice Beach</option>
+                  <option value=''>Pilih Layanan</option>
+                  <option value='Las SMAW'>Las SMAW</option>
+                  <option value='Las MIG/MAG'>Las MIG/MAG</option>
+                  <option value='Perbaikan & Perawatan'>Perbaikan & Perawatan</option>
+                  <option value='Lainnya'>Lainnya</option>
                 </select>
               </div>
               <div className='mx-0 my-2.5 flex-1'>
-                <label htmlFor='fname' className='pb-3 inline-block text-base'>
-                  Time
+                <label htmlFor='waktu' className='pb-3 inline-block text-base'>
+                  Waktu Pengerjaan
                 </label>
-                <input
-                  id='time'
-                  type='time'
-                  name='time'
-                  value={formData.time}
+                <select
+                  name='waktu'
+                  id='waktu'
+                  value={formData.waktu}
                   onChange={handleChange}
-                  className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
-                />
+                  className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'>
+                  <option value=''>Pilih Waktu</option>
+                  <option value='Segera'>Segera</option>
+                  <option value='1 Minggu'>1 Minggu</option>
+                  <option value='1 Bulan'>1 Bulan</option>
+                  <option value='Fleksibel'>Fleksibel</option>
+                </select>
               </div>
-              <div className='mx-0 my-2.5 flex-1'>
-                <label htmlFor='email' className='pb-3 inline-block text-base'>
-                  NO. Of People
-                </label>
-                <input
-                  id='people'
-                  type='number'
-                  name='people'
-                  value={formData.people}
-                  onChange={handleChange}
-                  placeholder='2'
-                  className='w-full text-base px-4 rounded-2xl py-2.5 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
-                />
-              </div>
-            </div>
-            <div className='sm:flex gap-3 w-full'>
-              
             </div>
             <div className='w-full mx-0 my-2.5 flex-1'>
               <label htmlFor='message' className='text-base inline-block'>
-                Message
+                Deskripsi Pekerjaan
               </label>
               <textarea
                 id='message'
-                name='Message'
-                value={formData.Message}
+                name='deskripsi'
+                value={formData.deskripsi}
                 onChange={handleChange}
                 className='w-full mt-2 rounded-2xl px-5 py-3 border-solid border transition-all duration-500 focus:border-primary focus:outline-0'
-                placeholder='Anything else you wanna communicate'></textarea>
+                placeholder='Jelaskan detail pekerjaan yang ingin dilakukan...'></textarea>
             </div>
             <div className='mx-0 my-2.5 w-full'>
               <button
@@ -207,13 +189,13 @@ const ContactForm = () => {
                         ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                         : 'bg-primary border-primary text-white hover:bg-transparent hover:text-primary cursor-pointer'
                     }`}>
-                Submit
+                Kirim Konsultasi
               </button>
             </div>
           </form>
           {showThanks && (
             <div className='text-white bg-primary rounded-full px-4 text-lg mb-4.5 mt-3 absolute flex items-center gap-2'>
-              Thanks! Your table is booked. See you soon.
+              Terima kasih! Pesanan Anda akan segera kami proses. Tim kami akan menghubungi Anda.
               <div className='w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent'></div>
             </div>
           )}
