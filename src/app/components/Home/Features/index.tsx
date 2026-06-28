@@ -37,7 +37,7 @@ const Features = () => {
             Solusi Pengelasan Profesional untuk Kebutuhan Anda
           </h2>
         </div>
-        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-y-28 gap-x-6 mt-24'>
+        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-y-12 lg:gap-y-28 gap-x-6 mt-24'>
           {loading
             ? Array.from({ length: 4 }).map((_, i) => (
                 <FeaturesSkeleton key={i} />
@@ -45,13 +45,14 @@ const Features = () => {
             : features.map((items, i) => (
                 <div
                   key={i}
-                  className='p-8 relative rounded-3xl bg-linear-to-b from-primary/10 to-white shadow-md hover:scale-105 transition duration-300 ease-in-out hover:cursor-pointer'>
-                  <div className='rounded-full flex justify-center absolute -top-[50%] sm:top-[-40%] md:top-[-55%] lg:top-[-35%] left-[0%]'>
+                  className='p-4 sm:p-6 lg:p-8 relative rounded-3xl bg-linear-to-b from-primary/10 to-white shadow-md hover:scale-105 transition duration-300 ease-in-out hover:cursor-pointer'>
+                  <div className='rounded-full flex justify-center absolute -top-[30%] sm:-top-[35%] md:-top-[40%] lg:-top-[35%] left-1/2 -translate-x-1/2 w-2/3'>
                     <Image
                       src={items.imgSrc}
                       alt={items.imgSrc}
                       width={510}
-                      height={10}
+                      height={400}
+                      className='w-full h-auto'
                     />
                   </div>
                   <p className='text-2xl text-black font-semibold text-center mt-16'>
