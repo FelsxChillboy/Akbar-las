@@ -15,12 +15,12 @@ const Hero = () => {
               Bengkel Akbar Las yang mengutamakan kualitas hasil kerja, ketelitian, dan kepuasan pelanggan. Didukung tenaga ahli berpengalaman serta penggunaan material terbaik, kami siap memberikan solusi konstruksi dan pengelasan yang kuat, rapi, dan tahan lama. 
             </p>
             <div className='flex flex-col sm:flex-row gap-5 items-center justify-center lg:justify-start'>
-              <Link href='/#menu'>
+              <Link href='/#services'>
                 <button className='text-xl font-medium rounded-full text-white py-3 px-8 bg-primary hover:text-primary border border-primary hover:bg-transparent hover:cursor-pointer transition ease-in-out duration-300'>
                   Layanan
                 </button>
               </Link>
-              <Link href='/#reserve'>
+              <Link href='/#contact'>
                 <button className='text-xl border border-primary rounded-full font-medium py-3 px-8 text-primary hover:text-white hover:bg-primary hover:cursor-pointer transition ease-in-out duration-300'>
                   Kontak Kami
                 </button>
@@ -41,7 +41,7 @@ const Hero = () => {
             </div>
             <Image
               src='/images/hero/Hero_las.png'
-              alt='nothing'
+              alt='Bengkel Akbar Las - Hero Image'
               width={500}
               height={250}
             />
