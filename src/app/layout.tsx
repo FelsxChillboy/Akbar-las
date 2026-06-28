@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   },
   description:
     'Bengkel las terpercaya dengan 18 tahun pengalaman. Melayani Las SMAW, Las MIG/MAG, dan perbaikan & perawatan komponen logam.',
+  icons: {
+    icon: '/images/Logo/logo.png',
+  },
 }
 
 const font = Poppins({
