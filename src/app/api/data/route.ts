@@ -30,10 +30,17 @@ const ServicesData: FeaturesType[] = [
 ]
 
 const GalleryImagesData = [
-  { src: '/images/Gallery/portfolio-one.jpg', name: 'Kanopi Baja Minimalis' },
-  { src: '/images/Gallery/portfolio-two.jpg', name: 'Pagar Besi Tempa' },
-  { src: '/images/Gallery/portfolio-three.jpg', name: 'Konstruksi Rangka Atap' },
-  { src: '/images/Gallery/portfolio-four.jpg', name: 'Proses Pengelasan Pipa' },
+  { src: '/images/Gallery/gallery-1.jpeg', name: 'Foto 1' },
+  { src: '/images/Gallery/gallery-2.jpeg', name: 'Foto 2' },
+  { src: '/images/Gallery/gallery-3.jpeg', name: 'Foto 3' },
+  { src: '/images/Gallery/gallery-4.jpeg', name: 'Foto 4' },
+  { src: '/images/Gallery/gallery-5.jpeg', name: 'Foto 5' },
+  { src: '/images/Gallery/gallery-6.jpeg', name: 'Foto 6' },
+  { src: '/images/Gallery/gallery-7.jpeg', name: 'Foto 7' },
+  { src: '/images/Gallery/gallery-8.jpeg', name: 'Foto 8' },
+  { src: '/images/Gallery/gallery-9.jpeg', name: 'Foto 9' },
+  { src: '/images/Gallery/gallery-10.jpeg', name: 'Foto 10' },
+  { src: '/images/Gallery/gallery-11.jpeg', name: 'Foto 11' },
 ]
 
 const FooterLinkData: FooterLinkType[] = [
