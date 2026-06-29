@@ -1,20 +1,15 @@
 'use client'
 import React from 'react'
 import Image from 'next/image'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
-import { useEffect } from 'react'
+import AnimatedSection from '@/app/components/AnimatedSection'
 
 export default function About() {
-  useEffect(() => {
-    AOS.init({ duration: 1000 })
-  }, [])
 
   return (
     <section id='about' className='bg-white py-20'>
       <div className='container mx-auto px-4'>
         <div className='flex flex-col lg:flex-row items-center gap-12'>
-          <div className='w-full lg:w-1/2' data-aos='fade-right'>
+          <AnimatedSection direction='fade-right' className='w-full lg:w-1/2'>
             <Image
               src='/images/hero/welder.png'
               alt='Bengkel Akbar Las'
@@ -22,8 +17,8 @@ export default function About() {
               height={500}
               className='rounded-lg shadow-lg w-full h-auto object-cover'
             />
-          </div>
-          <div className='w-full lg:w-1/2' data-aos='fade-left'>
+          </AnimatedSection>
+          <AnimatedSection direction='fade-left' className='w-full lg:w-1/2'>
             <h2 className='text-primary font-bold text-lg uppercase tracking-widest mb-2'>
               Tentang Kami
             </h2>
@@ -45,7 +40,7 @@ export default function About() {
             >
               Hubungi Kami
             </a>
-          </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>

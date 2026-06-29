@@ -1,6 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+
+const M = motion.div as React.ComponentType<any>
 import { HeaderItem } from '../../../../types/menu'
 import { usePathname } from 'next/navigation'
 
@@ -48,11 +51,15 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
           </svg>
         )}
       </Link>
-      {submenuOpen && (
-        <div
-          className={`absolute py-2 left-0 mt-0.5 w-60 bg-white shadow-lg rounded-lg `}
-          data-aos='fade-up'
-          data-aos-duration='500'>
+      <AnimatePresence>
+        {submenuOpen && (
+          <M
+            className='absolute py-2 left-0 mt-0.5 w-60 bg-white shadow-lg rounded-lg'
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+          >
           {item.submenu?.map((subItem, index) => (
             <Link
               key={index}
@@ -65,8 +72,9 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
               {subItem.label}
             </Link>
           ))}
-        </div>
+        </M>
       )}
+      </AnimatePresence>
     </div>
   )
 }

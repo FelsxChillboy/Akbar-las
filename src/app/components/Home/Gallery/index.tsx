@@ -2,7 +2,10 @@
 import Image from 'next/image'
 import Masonry from 'react-masonry-css'
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
+
+const M = motion.div as React.ComponentType<any>
 
 type PortfolioItem = {
   src: string
@@ -43,6 +46,12 @@ const Gallery = () => {
           <h2>Hasil Pekerjaan Terbaik Kami</h2>
         </div>
         <div className='my-16 px-6'>
+          <M
+            initial='hidden'
+            whileInView='visible'
+            viewport={{ once: true, margin: '-100px' }}
+            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+          >
           <Masonry
             breakpointCols={{ default: 2, '700': 2, '500': 1 }}
             className='flex gap-6'
@@ -53,8 +62,12 @@ const Gallery = () => {
                   <div key={i} className='bg-gray-200 animate-pulse rounded-3xl mb-6 h-64' />
                 ))
               : items.map((item, index) => (
-                  <div
+                  <M
                     key={index}
+                    variants={{
+                      hidden: { opacity: 0, y: 40 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+                    }}
                     className='overflow-hidden rounded-3xl mb-6 relative group'
                   >
                     <Image
@@ -70,9 +83,10 @@ const Gallery = () => {
                         {item.name}
                       </p>
                     </div>
-                  </div>
+                  </M>
                 ))}
           </Masonry>
+          </M>
         </div>
         <div className='flex justify-center'>
           <button

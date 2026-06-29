@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import Logo from '../Header/Logo'
 import { FooterLinkType } from '@/app/types/footerlink'
+import AnimatedSection from '@/app/components/AnimatedSection'
 
 const Footer: FC = () => {
   const [footerlink, SetFooterlink] = useState<FooterLinkType[]>([])
@@ -26,6 +27,7 @@ const Footer: FC = () => {
   return (
     <footer className='pt-8'>
       <div className='container'>
+        <AnimatedSection direction='fade-up'>
         <div className='grid grid-cols-1 sm:grid-cols-6 lg:gap-20 md:gap-24 sm:gap-12 gap-12 pb-10'>
           <div className='sm:col-span-6 md:col-span-2'>
             <Logo />
@@ -123,6 +125,7 @@ const Footer: FC = () => {
             </div>
           </div>
         </div>
+        </AnimatedSection>
         <div className='border-t border-grey/15 py-5 flex flex-col sm:flex-row justify-between sm:items-center gap-5'>
           <p className='text-sm text-black/70'>
             @2025 - Bengkel Akbar Las. All Rights Reserved.

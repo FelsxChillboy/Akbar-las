@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import { useState, useEffect } from 'react'
+import AnimatedSection from '@/app/components/AnimatedSection'
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -81,6 +82,7 @@ const ContactForm = () => {
         <h2 className='mb-9 font-bold tracking-tight text-center'>
           Konsultasi & Pemesanan
         </h2>
+        <AnimatedSection direction='fade-up'>
         <div className='relative border p-4 sm:px-6 sm:py-2 rounded-3xl'>
           <form
             onSubmit={handleSubmit}
@@ -200,6 +202,7 @@ const ContactForm = () => {
             </div>
           )}
         </div>
+        </AnimatedSection>
       </div>
     </section>
   )

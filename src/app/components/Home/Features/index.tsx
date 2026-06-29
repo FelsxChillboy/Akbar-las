@@ -2,7 +2,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
+import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+
+const M = motion.div as React.ComponentType<any>
 import { FeaturesType } from '@/app/types/features'
 import FeaturesSkeleton from '../../Skeleton/Features'
 
@@ -37,14 +40,24 @@ const Features = () => {
             Solusi Pengelasan Profesional untuk Kebutuhan Anda
           </h2>
         </div>
-        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-y-12 lg:gap-y-28 gap-x-6 mt-24'>
+        <M
+          className='grid sm:grid-cols-2 lg:grid-cols-4 gap-y-12 lg:gap-y-28 gap-x-6 mt-24'
+          initial='hidden'
+          whileInView='visible'
+          viewport={{ once: true, margin: '-100px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        >
           {loading
             ? Array.from({ length: 4 }).map((_, i) => (
                 <FeaturesSkeleton key={i} />
               ))
-            : features.map((items, i) => (
-                <div
+              : features.map((items, i) => (
+                <M
                   key={i}
+                  variants={{
+                    hidden: { opacity: 0, y: 50 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+                  }}
                   className='p-4 sm:p-6 lg:p-8 relative rounded-3xl bg-linear-to-b from-primary/10 to-white shadow-md hover:scale-105 transition duration-300 ease-in-out hover:cursor-pointer'>
                   <div className='rounded-full flex justify-center absolute -top-[30%] sm:-top-[35%] md:-top-[40%] lg:-top-[35%] left-1/2 -translate-x-1/2 w-2/3'>
                     <Image
@@ -61,9 +74,9 @@ const Features = () => {
                   <p className='text-base font-normal text-black/50 text-center mt-2 leading-6'>
                     {items.subheading}
                   </p>
-                </div>
+                </M>
               ))}
-        </div>
+        </M>
       </div>
     </section>
   )

@@ -1,12 +1,20 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
+
+const M = motion.div as React.ComponentType<any>
 
 const Hero = () => {
   return (
     <section id='home-section' className='bg-gray-50 pt-24 lg:pt-32'>
       <div className='container xl:pt-7 pt-16'>
-        <div className='grid grid-cols-1 lg:grid-cols-12 items-center'>
+        <M
+          className='grid grid-cols-1 lg:grid-cols-12 items-center'
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
           <div className='lg:col-span-6'>
             <h1 className='font-semibold mb-5 text-black lg:text-start text-center sm:leading-20 leading-16'>
               Bengkel Las Terpercaya & Berkualitas
@@ -47,7 +55,7 @@ const Hero = () => {
               className='max-w-full h-auto'
             />
           </div>
-        </div>
+        </M>
       </div>
     </section>
   )
