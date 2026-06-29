@@ -196,7 +196,7 @@ const Header: React.FC = () => {
           </div>
           <Link
             href='#'
-            className='text-lg font-medium hover:text-primary block md:hidden mt-6 p-4'>
+            className='text-lg font-medium hover:text-primary block lg:hidden mt-6 p-4'>
             <Icon
               icon='solar:phone-bold'
               className='text-primary text-3xl lg:text-2xl inline-block me-2'

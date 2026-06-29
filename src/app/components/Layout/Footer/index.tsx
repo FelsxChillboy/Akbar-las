@@ -29,7 +29,7 @@ const Footer: FC = () => {
         <div className='grid grid-cols-1 sm:grid-cols-6 lg:gap-20 md:gap-24 sm:gap-12 gap-12 pb-10'>
           <div className='sm:col-span-6 md:col-span-2'>
             <Logo />
-            <p className='text-sm font-medium text-grey my-5 max-w-70%'>
+            <p className='text-sm font-medium text-grey my-5 max-w-full sm:max-w-70%'>
               Bengkel las terpercaya sejak 2008. Ahli dalam Las SMAW, Las MIG/MAG, serta perbaikan dan perawatan komponen logam. Kepuasan pelanggan adalah prioritas kami.
             </p>
             <div className='flex gap-6 items-center'>
