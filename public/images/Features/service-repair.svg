@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Gear (behind) -->
+  <circle cx="50" cy="50" r="22" stroke-width="3"/>
+  <circle cx="50" cy="50" r="12" stroke-width="2.5"/>
+  <!-- Gear teeth -->
+  <line x1="50" y1="26" x2="50" y2="20" stroke-width="3"/>
+  <line x1="50" y1="74" x2="50" y2="80" stroke-width="3"/>
+  <line x1="26" y1="50" x2="20" y2="50" stroke-width="3"/>
+  <line x1="74" y1="50" x2="80" y2="50" stroke-width="3"/>
+  <line x1="33" y1="33" x2="29" y2="29" stroke-width="3"/>
+  <line x1="67" y1="67" x2="71" y2="71" stroke-width="3"/>
+  <line x1="67" y1="33" x2="71" y2="29" stroke-width="3"/>
+  <line x1="33" y1="67" x2="29" y2="71" stroke-width="3"/>
+  <!-- Wrench (in front, diagonal) -->
+  <path d="M58 38 L82 62" stroke-width="5"/>
+  <!-- Wrench jaw (top end) -->
+  <line x1="58" y1="38" x2="52" y2="36" stroke-width="4"/>
+  <line x1="58" y1="38" x2="56" y2="44" stroke-width="4"/>
+  <line x1="52" y1="36" x2="48" y2="40" stroke-width="3"/>
+  <line x1="56" y1="44" x2="48" y2="40" stroke-width="3"/>
+  <!-- Wrench handle end -->
+  <path d="M82 62 Q86 66 84 70 Q80 72 76 68" stroke-width="3.5"/>
+</svg>

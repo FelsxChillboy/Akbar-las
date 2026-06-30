@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Electrode holder handle -->
+  <path d="M30 70 L45 50" stroke-width="5"/>
+  <!-- Holder jaw -->
+  <path d="M45 50 L50 42" stroke-width="5"/>
+  <!-- Electrode (stick) -->
+  <line x1="50" y1="42" x2="50" y2="82" stroke-width="4"/>
+  <!-- Flux coating -->
+  <line x1="46" y1="42" x2="46" y2="78" stroke-width="1.5" opacity="0.4"/>
+  <line x1="54" y1="42" x2="54" y2="78" stroke-width="1.5" opacity="0.4"/>
+  <!-- Arc sparks at tip -->
+  <circle cx="42" cy="85" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="58" cy="87" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="50" cy="90" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="45" cy="92" r="1" fill="currentColor" stroke="none"/>
+  <circle cx="55" cy="93" r="1.5" fill="currentColor" stroke="none"/>
+  <!-- Cable going up from holder -->
+  <path d="M30 70 Q20 65 25 55" stroke-width="4"/>
+  <!-- Small arc lines -->
+  <line x1="35" y1="88" x2="30" y2="92" stroke-width="1.5"/>
+  <line x1="65" y1="85" x2="70" y2="88" stroke-width="1.5"/>
+</svg>
