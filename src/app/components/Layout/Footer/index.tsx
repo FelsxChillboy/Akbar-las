@@ -97,7 +97,7 @@ const Footer: FC = () => {
                   className='text-primary text-3xl lg:text-2xl inline-block me-2 shrink-0'
                 />
                 <p className='text-black text-base'>
-                  Jl. Raya Las No. 123, Jakarta
+                  Jl. Maulana Hasanudin, Cipondoh, Tangerang 15148
                 </p>
               </div>
               <Link href='tel:+1(909) 235-9814'>
