@@ -38,7 +38,7 @@ const Hero = () => {
           <div className='lg:col-span-6 flex justify-center relative overflow-hidden'>
             <div className='flex bg-white p-2 gap-5 items-center bottom-2 left-2 sm:bottom-10 sm:left-10 rounded-xl absolute'>
               <Image
-                src={'/images/hero/welder.png'}
+                src={'/images/hero/welder.webp'}
                 alt='welder-image'
                 width={50}
                 height={50}
@@ -48,7 +48,7 @@ const Hero = () => {
               </p>
             </div>
             <Image
-              src='/images/hero/Hero_las.png'
+              src='/images/hero/Hero_las.webp'
               alt='Bengkel Akbar Las - Hero Image'
               width={500}
               height={250}

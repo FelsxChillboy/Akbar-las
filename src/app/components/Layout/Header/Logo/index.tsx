@@ -5,7 +5,7 @@ const Logo: React.FC = () => {
   return (
     <Link href='/' className='flex items-center gap-4'>
       <Image
-        src='/images/Logo/Logo_akbar_las.png'
+        src='/images/Logo/Logo_akbar_las.webp'
         alt='Bengkel Akbar Las'
         width={117}
         height={34}

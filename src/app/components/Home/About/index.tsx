@@ -11,7 +11,7 @@ export default function About() {
         <div className='flex flex-col lg:flex-row items-center gap-12'>
           <AnimatedSection direction='fade-right' className='w-full lg:w-1/2'>
             <Image
-              src='/images/hero/welder.png'
+              src='/images/hero/welder.webp'
               alt='Bengkel Akbar Las'
               width={600}
               height={500}
