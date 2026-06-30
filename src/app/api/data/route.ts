@@ -56,9 +56,9 @@ const FooterLinkData: FooterLinkType[] = [
   {
     section: 'Informasi',
     links: [
-      { label: 'FAQ', href: '/' },
-      { label: 'Kebijakan Privasi', href: '/' },
-      { label: 'Syarat & Ketentuan', href: '/' },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Kebijakan Privasi', href: '/privacy' },
+      { label: 'Syarat & Ketentuan', href: '/terms' },
     ],
   },
 ]
