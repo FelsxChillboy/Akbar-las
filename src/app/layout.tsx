@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Bengkel las terpercaya dengan 18 tahun pengalaman. Melayani Las SMAW, Las MIG/MAG, dan perbaikan & perawatan komponen logam.',
   icons: {
-    icon: '/images/Logo/logo.webp',
+    icon: '/images/Logo/logo.png',
   },
 }
 
@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='id' suppressHydrationWarning>
       <head>
         <script
           type='application/ld+json'
@@ -39,8 +39,8 @@ export default function RootLayout({
               name: 'Bengkel Akbar Las',
               description: 'Bengkel las terpercaya dengan 18 tahun pengalaman. Melayani Las SMAW, Las MIG/MAG, dan perbaikan & perawatan komponen logam.',
               image: '/images/Logo/Logo_akbar_las.webp',
-              url: typeof window !== 'undefined' ? window.location.origin : 'https://akbarlas.com',
-              telephone: '+62-xxx-xxxx-xxxx',
+              url: 'https://akbarlas.com',
+              telephone: '+62-877-7263-4729',
               priceRange: '$$',
               address: {
                 '@type': 'PostalAddress',
