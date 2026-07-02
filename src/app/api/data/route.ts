@@ -1,69 +1,101 @@
 import { NextResponse } from 'next/server'
+import { getDb } from '@/lib/db'
 
-import { HeaderItem } from '@/app/types/menu'
-import { FeaturesType } from '@/app/types/features'
-import { FooterLinkType } from '@/app/types/footerlink'
+export const dynamic = 'force-static'
 
-const HeaderData: HeaderItem[] = [
-  { label: 'Beranda', href: '/' },
-  { label: 'Tentang Kami', href: '/#about' },
-  { label: 'Layanan', href: '/#services' },
-  { label: 'Kontak', href: '/#contact' },
-]
+type ServiceRow = {
+  id: number
+  name: string
+  description: string
+  image: string
+  sort_order: number
+}
 
-const ServicesData: FeaturesType[] = [
-  {
-    imgSrc: '/images/Features/smaw.png',
-    heading: 'Las SMAW',
-    subheading: 'Las listrik manual untuk konstruksi baja, perbaikan mesin, dan struktur bangunan. Kuat, tahan lama, harga terjangkau.',
-  },
-  {
-    imgSrc: '/images/Features/mag.png',
-    heading: 'Las MIG/MAG',
-    subheading: 'Las karbon dioksida untuk hasil las yang rapi, cepat, dan presisi. Cocok untuk industri dan fabrikasi logam.',
-  },
-  {
-    imgSrc: '/images/Features/repair.png',
-    heading: 'Perbaikan & Perawatan',
-    subheading: 'Service, perbaikan, dan perawatan berbagai komponen logam. Dari pagar rumah hingga spare part mesin industri.',
-  },
-]
-
-const GalleryImagesData = [
-  { src: '/images/Gallery/gallery-1.jpeg', name: 'Foto 1' },
-  { src: '/images/Gallery/gallery-2.jpeg', name: 'Foto 2' },
-  { src: '/images/Gallery/gallery-3.jpeg', name: 'Foto 3' },
-  { src: '/images/Gallery/gallery-4.jpeg', name: 'Foto 4' },
-  { src: '/images/Gallery/gallery-5.jpeg', name: 'Foto 5' },
-  { src: '/images/Gallery/gallery-6.jpeg', name: 'Foto 6' },
-  { src: '/images/Gallery/gallery-7.jpeg', name: 'Foto 7' },
-  { src: '/images/Gallery/gallery-8.jpeg', name: 'Foto 8' },
-  { src: '/images/Gallery/gallery-9.jpeg', name: 'Foto 9' },
-  { src: '/images/Gallery/gallery-10.jpeg', name: 'Foto 10' },
-  { src: '/images/Gallery/gallery-11.jpeg', name: 'Foto 11' },
-]
-
-const FooterLinkData: FooterLinkType[] = [
-  {
-    section: 'Company',
-    links: [
-      { label: 'Beranda', href: '/' },
-      { label: 'Tentang Kami', href: '/#about' },
-      { label: 'Layanan', href: '/#services' },
-      { label: 'Kontak', href: '/#contact' },
-    ],
-  },
-  {
-    section: 'Informasi',
-    links: [
-      { label: 'FAQ', href: '/faq' },
-      { label: 'Kebijakan Privasi', href: '/privacy' },
-      { label: 'Syarat & Ketentuan', href: '/terms' },
-    ],
-  },
-]
+type GalleryRow = {
+  id: number
+  image_url: string
+  name: string | null
+}
 
 export const GET = () => {
+  let ServicesData: { imgSrc: string; heading: string; subheading: string }[]
+  let GalleryImagesData: { src: string; name: string }[]
+
+  try {
+    const db = getDb()
+    const services = db
+      .prepare('SELECT * FROM services ORDER BY sort_order ASC')
+      .all() as ServiceRow[]
+
+    ServicesData = services.map((s) => ({
+      imgSrc: s.image,
+      heading: s.name,
+      subheading: s.description,
+    }))
+
+    const gallery = db
+      .prepare('SELECT * FROM gallery ORDER BY id DESC')
+      .all() as GalleryRow[]
+
+    GalleryImagesData = gallery.map((g) => ({
+      src: g.image_url,
+      name: g.name || 'Foto',
+    }))
+  } catch {
+    ServicesData = [
+      {
+        imgSrc: '/images/Features/smaw.png',
+        heading: 'Las SMAW',
+        subheading:
+          'Las listrik manual untuk konstruksi baja, perbaikan mesin, dan struktur bangunan. Kuat, tahan lama, harga terjangkau.',
+      },
+      {
+        imgSrc: '/images/Features/mag.png',
+        heading: 'Las MIG/MAG',
+        subheading:
+          'Las karbon dioksida untuk hasil las yang rapi, cepat, dan presisi. Cocok untuk industri dan fabrikasi logam.',
+      },
+      {
+        imgSrc: '/images/Features/repair.png',
+        heading: 'Perbaikan & Perawatan',
+        subheading:
+          'Service, perbaikan, dan perawatan berbagai komponen logam. Dari pagar rumah hingga spare part mesin industri.',
+      },
+    ]
+
+    GalleryImagesData = Array.from({ length: 11 }, (_, i) => ({
+      src: `/images/Gallery/gallery-${i + 1}.jpeg`,
+      name: `Foto ${i + 1}`,
+    }))
+  }
+
+  const HeaderData = [
+    { label: 'Beranda', href: '/' },
+    { label: 'Tentang Kami', href: '/#about' },
+    { label: 'Layanan', href: '/#services' },
+    { label: 'Kontak', href: '/#contact' },
+  ]
+
+  const FooterLinkData = [
+    {
+      section: 'Company',
+      links: [
+        { label: 'Beranda', href: '/' },
+        { label: 'Tentang Kami', href: '/#about' },
+        { label: 'Layanan', href: '/#services' },
+        { label: 'Kontak', href: '/#contact' },
+      ],
+    },
+    {
+      section: 'Informasi',
+      links: [
+        { label: 'FAQ', href: '/faq' },
+        { label: 'Kebijakan Privasi', href: '/privacy' },
+        { label: 'Syarat & Ketentuan', href: '/terms' },
+      ],
+    },
+  ]
+
   return NextResponse.json({
     HeaderData,
     ServicesData,

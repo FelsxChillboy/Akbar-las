@@ -42,36 +42,38 @@ const ContactForm = () => {
     e.preventDefault()
     setLoader(true)
 
-    fetch('https://formsubmit.co/ajax/bhainirav772@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-type': 'application/json' },
-      body: JSON.stringify({
-        NamaLengkap: formData.fullname,
-        Email: formData.email,
-        NomorWA: formData.phnumber,
-        Layanan: formData.service,
-        WaktuPengerjaan: formData.waktu,
-        Deskripsi: formData.deskripsi,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          setSubmitted(true)
-          setShowThanks(true)
-          reset()
+    try {
+      const res = await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-type': 'application/json' },
+        body: JSON.stringify({
+          fullname: formData.fullname,
+          email: formData.email,
+          phnumber: formData.phnumber,
+          service: formData.service,
+          waktu: formData.waktu,
+          deskripsi: formData.deskripsi,
+        }),
+      })
 
-          setTimeout(() => {
-            setShowThanks(false)
-          }, 5000)
-        }
+      const data = await res.json()
 
+      if (data.success) {
+        setSubmitted(true)
+        setShowThanks(true)
         reset()
-      })
-      .catch((error) => {
-        setLoader(false)
-        console.log(error.message)
-      })
+
+        setTimeout(() => {
+          setShowThanks(false)
+        }, 5000)
+      }
+
+      reset()
+    } catch (error: any) {
+      console.log(error.message)
+    } finally {
+      setLoader(false)
+    }
   }
   return (
     <section id='contact' className='scroll-mt-20'>

@@ -1,74 +1,45 @@
-# Admin Panel Level 1 — Implementation Plan
+# Admin Panel Level 1 — Vercel KV Implementation Plan
 
-## Database Setup (Turso)
+## Database: Vercel KV (Redis)
 
-### Step 1: Install dependencies
+### Struktur Data (3 keys)
+```
+services  → JSON string dari array [{ id, name, description, image, sort_order }]
+gallery   → JSON string dari array [{ id, image_url, name }]
+messages  → JSON string dari array [{ id, fullname, email, phone, service, waktu, deskripsi, is_read, created_at }]
+```
+
+Keuntungan: Key-value simpel, tanpa schema migration, jalan di lokal & Vercel.
+
+---
+
+## Dependencies
 ```bash
-npm install @libsql/client bcryptjs jose @vercel/blob
+npm install @vercel/kv @upstash/redis jose
 npm install -D @types/bcryptjs
 ```
 
-### Step 2: Create Turso database
-```bash
-npx turso db create akbar-las-admin
-npx turso db shell akbar-las-admin < scripts/migrate.sql
-```
-(atau buat dulu script SQL-nya, user execute manual)
+## Environment Variables
+```env
+# Vercel KV (auto dari dashboard Vercel saat create KV Store)
+KV_URL="..."
+KV_REST_API_URL="..."
+KV_REST_API_TOKEN="..."
+KV_REST_API_READ_ONLY_TOKEN="..."
 
-### Step 3: Schema
-
-```sql
-CREATE TABLE users (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username TEXT UNIQUE NOT NULL,
-  password_hash TEXT NOT NULL,
-  created_at TEXT DEFAULT (datetime('now'))
-);
-
-CREATE TABLE services (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL,
-  description TEXT NOT NULL,
-  image_path TEXT,
-  sort_order INTEGER DEFAULT 0,
-  created_at TEXT DEFAULT (datetime('now')),
-  updated_at TEXT DEFAULT (datetime('now'))
-);
-
-CREATE TABLE gallery (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  image_url TEXT NOT NULL,
-  name TEXT DEFAULT 'Untitled',
-  created_at TEXT DEFAULT (datetime('now'))
-);
-
-CREATE TABLE messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  fullname TEXT NOT NULL,
-  email TEXT NOT NULL,
-  phone TEXT,
-  service TEXT,
-  waktu TEXT,
-  deskripsi TEXT,
-  is_read INTEGER DEFAULT 0,
-  created_at TEXT DEFAULT (datetime('now'))
-);
-
--- Seed admin user (password: admin123, hash with bcrypt)
-INSERT INTO users (username, password_hash) VALUES ('admin', '$2a$10$...');
+# JWT (buat sendiri string random)
+JWT_SECRET="..."
 ```
 
 ---
 
 ## File Structure
 
-### Database layer
+### Lib Layer
 | File | Isi |
 |------|-----|
-| `src/lib/db.ts` | Turso client init from env vars |
-| `src/lib/auth.ts` | JWT sign/verify helpers |
-| `scripts/migrate.sql` | SQL migration |
-| `.env.local` | `TURSO_DB_URL`, `TURSO_AUTH_TOKEN`, `JWT_SECRET` |
+| `src/lib/kv.ts` | Helper read/write JSON ke Redis |
+| `src/lib/auth.ts` | JWT sign/verify, hash password |
 
 ### Middleware
 | File | Isi |
@@ -76,84 +47,71 @@ INSERT INTO users (username, password_hash) VALUES ('admin', '$2a$10$...');
 | `src/middleware.ts` | Proteksi `/admin/*` (kecuali `/admin/login`) |
 
 ### Admin Pages
-| File | Isi |
-|------|-----|
+| File | Fitur |
+|------|-------|
 | `src/app/admin/layout.tsx` | Sidebar + header admin |
-| `src/app/admin/login/page.tsx` | Form login |
-| `src/app/admin/dashboard/page.tsx` | Stats cards |
-| `src/app/admin/services/page.tsx` | Table + edit modal |
-| `src/app/admin/gallery/page.tsx` | Grid upload + delete |
-| `src/app/admin/messages/page.tsx` | Table pesan + detail modal |
+| `src/app/admin/login/page.tsx` | Form login username+password |
+| `src/app/admin/dashboard/page.tsx` | Stats: jumlah services, gallery, messages |
+| `src/app/admin/services/page.tsx` | Tabel layanan + modal edit |
+| `src/app/admin/gallery/page.tsx` | Grid foto + upload + hapus |
+| `src/app/admin/messages/page.tsx` | Tabel pesan + modal detail |
 
 ### Admin API Routes
-| File | Method | Function |
-|------|--------|----------|
-| `api/admin/login/route.ts` | POST | Auth, set JWT cookie |
-| `api/admin/logout/route.ts` | POST | Clear cookie |
-| `api/admin/services/route.ts` | GET, POST | List all, create |
-| `api/admin/services/[id]/route.ts` | PUT, DELETE | Update, delete |
-| `api/admin/gallery/route.ts` | GET, POST | List, upload to Vercel Blob |
-| `api/admin/gallery/[id]/route.ts` | DELETE | Remove from Blob + DB |
-| `api/admin/messages/route.ts` | GET | List all |
-| `api/admin/messages/[id]/route.ts` | GET, PUT | Detail, mark read |
+| Route | Method | Function |
+|-------|--------|----------|
+| `/api/admin/login` | POST | Auth → set JWT cookie |
+| `/api/admin/logout` | POST | Clear cookie |
+| `/api/admin/services` | GET, POST | List, create |
+| `/api/admin/services/[id]` | PUT, DELETE | Update, delete |
+| `/api/admin/gallery/upload` | POST | Upload gambar ke public/ |
+| `/api/admin/gallery/[id]` | DELETE | Hapus dari array |
+| `/api/admin/messages` | GET | List |
+| `/api/admin/messages/[id]` | GET, PUT | Detail, mark read |
 
 ### Public API Changes
-| File | Change |
-|------|--------|
-| `src/app/api/data/route.ts` | `ServicesData` + `GalleryImagesData` fetch from DB |
-| `src/app/api/messages/route.ts` | NEW: POST to save contact form to DB |
-
-### Contact Form Changes
-| File | Change |
-|------|--------|
-| `src/app/components/Contact/Form/index.tsx` | `handleSubmit` → POST to `/api/messages` instead of formsubmit.co |
+| Route | Perubahan |
+|-------|-----------|
+| `/api/data` | Services + Gallery fetch dari KV |
+| `/api/messages` | POST simpan form ke KV |
+| ContactForm POST | Ganti formsubmit.co → `/api/messages` |
 
 ---
 
-## Execution Order
+## Execution Order (5 Fase)
 
-### Phase 1: Foundation
-1. Install dependencies (`@libsql/client`, `bcryptjs`, `jose`, `@vercel/blob`)
-2. Create `src/lib/db.ts` — Turso connection
-3. Create `src/lib/auth.ts` — JWT helpers
-4. Create migration SQL
-5. Setup Turso DB (manual by user)
-6. Seed admin user
+### Fase 1: Foundation
+1. Install deps: `@vercel/kv`, `jose`
+2. Buat `src/lib/kv.ts` — helper baca/tulis key JSON
+3. Buat `src/lib/auth.ts` — JWT + password
+4. Buat `src/middleware.ts` — proteksi admin routes
 
-### Phase 2: Auth
-7. Create `src/middleware.ts`
-8. Create `src/app/admin/layout.tsx`
-9. Create login page + API
+### Fase 2: Admin Auth
+5. `src/app/admin/layout.tsx` — sidebar
+6. Login page (`/admin/login`) + API (`/api/admin/login`)
 
-### Phase 3: Admin Features
-10. Dashboard page + stats API
-11. Services CRUD page + API
-12. Gallery CRUD page + API (Vercel Blob upload)
-13. Messages page + API
+### Fase 3: Admin Features
+7. Dashboard (`/admin/dashboard`)
+8. Services CRUD (page + API + modal)
+9. Gallery CRUD (page + API + upload)
+10. Messages list + detail (page + API)
 
-### Phase 4: Integration
-14. Update `/api/data` to fetch from DB
-15. Create `/api/messages` POST → save contact form to DB
-16. Update ContactForm to POST to `/api/messages`
+### Fase 4: Integrasi
+11. Update `/api/data` → baca dari KV
+12. Buat `/api/messages` POST → simpan ke KV
+13. ContactForm → POST ke `/api/messages`
 
-### Phase 5: Verification
-17. Build + test locally
-18. Commit (no push — user decides)
-
----
-
-## Environment Variables
-```
-TURSO_DB_URL=libsql://akbar-las-admin.turso.io
-TURSO_AUTH_TOKEN=...
-JWT_SECRET=your-secret-key
-BLOB_READ_WRITE_TOKEN=...
-```
+### Fase 5: Seed + Deploy
+14. Seed data awal (3 services, 11 gallery, admin user)
+15. Build test lokal
+16. Commit + push
+17. Buat KV Store di Vercel Dashboard
 
 ---
 
-## Key Design Decisions
-- **Auth:** JWT in httpOnly cookie (not localStorage) — XSS safe
-- **Upload:** Vercel Blob — auto CDN, no image processing needed
-- **Admin UI:** Tailwind only (no extra UI library), table + modal pattern
-- **Messages API:** Contact form sends to our own API instead of formsubmit.co
+## Yang perlu kamu lakukan
+
+| # | Step |
+|---|------|
+| 1 | Vercel Dashboard → Storage → **Create KV Store** |
+| 2 | Copy environment variables dari KV Store |
+| 3 | Kasih ke saya — saya masukin ke `.env.local` |
