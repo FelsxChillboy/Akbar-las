@@ -59,7 +59,7 @@ const Features = () => {
                     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
                   }}
                   className='p-4 sm:p-6 lg:p-8 relative rounded-3xl bg-linear-to-b from-primary/10 to-white shadow-md hover:scale-105 transition duration-300 ease-in-out hover:cursor-pointer'>
-                  <div className='rounded-full flex justify-center sm:absolute sm:-top-[30%] lg:-top-[35%] sm:left-1/2 sm:-translate-x-1/2 w-2/3 sm:w-2/3 mb-4 sm:mb-0'>
+                  <div className='rounded-full flex justify-center sm:absolute sm:-top-[30%] lg:-top-[35%] sm:left-1/2 sm:-translate-x-1/2 w-2/5 mb-4 sm:mb-0'>
                     <Image
                       src={items.imgSrc}
                       alt={items.imgSrc}
