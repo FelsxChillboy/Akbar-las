@@ -13,17 +13,17 @@ const HeaderData: HeaderItem[] = [
 
 const ServicesData: FeaturesType[] = [
   {
-    imgSrc: '/images/Features/smaw.jpg',
+    imgSrc: '/images/Features/smaw.png',
     heading: 'Las SMAW',
     subheading: 'Las listrik manual untuk konstruksi baja, perbaikan mesin, dan struktur bangunan. Kuat, tahan lama, harga terjangkau.',
   },
   {
-    imgSrc: '/images/Features/mag.jpg',
+    imgSrc: '/images/Features/mag.png',
     heading: 'Las MIG/MAG',
     subheading: 'Las karbon dioksida untuk hasil las yang rapi, cepat, dan presisi. Cocok untuk industri dan fabrikasi logam.',
   },
   {
-    imgSrc: '/images/Features/repair.jpg',
+    imgSrc: '/images/Features/repair.png',
     heading: 'Perbaikan & Perawatan',
     subheading: 'Service, perbaikan, dan perawatan berbagai komponen logam. Dari pagar rumah hingga spare part mesin industri.',
   },
