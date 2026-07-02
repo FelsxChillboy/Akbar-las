@@ -68,7 +68,7 @@ const Features = () => {
                       className='w-full h-auto'
                     />
                   </div>
-                  <p className='text-2xl text-black font-semibold text-center sm:mt-16'>
+                  <p className='text-2xl text-black font-semibold text-center mt-4 sm:mt-16'>
                     {items.heading}
                   </p>
                   <p className='text-base font-normal text-black/50 text-center mt-2 leading-6'>
