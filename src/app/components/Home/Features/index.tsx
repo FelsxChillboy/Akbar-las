@@ -41,7 +41,7 @@ const Features = () => {
           </h2>
         </div>
         <M
-          className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 sm:gap-y-16 lg:gap-y-28 gap-x-6 mt-12 sm:mt-24'
+          className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 sm:gap-y-16 lg:gap-y-28 gap-x-6 mt-12 sm:mt-24'
           initial='hidden'
           whileInView='visible'
           viewport={{ once: true, margin: '-100px' }}
