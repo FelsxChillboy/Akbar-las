@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seed": "node scripts/seed.js"
+    "migrate:supabase": "node scripts/migrate-supabase.mjs"
   },
   "dependencies": {
     "@iconify/icons-ion": "^1.2.10",
