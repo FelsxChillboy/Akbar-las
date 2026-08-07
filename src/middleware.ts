@@ -8,31 +8,34 @@ const SECRET = new TextEncoder().encode(
 
 const COOKIE_NAME = 'admin_token'
 
+function unauthorized(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/api/admin')) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  return NextResponse.redirect(new URL('/admin/login', request.url))
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (!pathname.startsWith('/admin')) {
-    return NextResponse.next()
-  }
-
-  if (pathname === '/admin/login') {
+  if (pathname === '/admin/login' || pathname === '/api/admin/login') {
     return NextResponse.next()
   }
 
   const token = request.cookies.get(COOKIE_NAME)?.value
 
   if (!token) {
-    return NextResponse.redirect(new URL('/admin/login', request.url))
+    return unauthorized(request)
   }
 
   try {
     await jwtVerify(token, SECRET)
     return NextResponse.next()
   } catch {
-    return NextResponse.redirect(new URL('/admin/login', request.url))
+    return unauthorized(request)
   }
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*'],
 }
