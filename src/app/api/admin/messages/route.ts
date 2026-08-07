@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
 export async function GET() {
-  const db = getDb()
-  const messages = db
-    .prepare('SELECT * FROM messages ORDER BY created_at DESC')
-    .all()
+  const { data: messages, error } = await supabase
+    .from('messages')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) {
+    console.error(error)
+    return NextResponse.json({ error: 'Gagal memuat pesan' }, { status: 500 })
+  }
   return NextResponse.json(messages)
 }
