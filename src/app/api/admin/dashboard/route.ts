@@ -1,17 +1,25 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
 export async function GET() {
-  const db = getDb()
-  const services = db.prepare('SELECT COUNT(*) as count FROM services').get() as { count: number }
-  const gallery = db.prepare('SELECT COUNT(*) as count FROM gallery').get() as { count: number }
-  const messages = db.prepare('SELECT COUNT(*) as count FROM messages').get() as { count: number }
-  const unread = db.prepare('SELECT COUNT(*) as count FROM messages WHERE is_read = 0').get() as { count: number }
+  const { count: services } = await supabase
+    .from('services')
+    .select('*', { count: 'exact', head: true })
+  const { count: gallery } = await supabase
+    .from('gallery')
+    .select('*', { count: 'exact', head: true })
+  const { count: messages } = await supabase
+    .from('messages')
+    .select('*', { count: 'exact', head: true })
+  const { count: unread } = await supabase
+    .from('messages')
+    .select('*', { count: 'exact', head: true })
+    .eq('is_read', 0)
 
   return NextResponse.json({
-    services: services.count,
-    gallery: gallery.count,
-    messages: messages.count,
-    unread: unread.count,
+    services: services ?? 0,
+    gallery: gallery ?? 0,
+    messages: messages ?? 0,
+    unread: unread ?? 0,
   })
 }

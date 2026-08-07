@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
 export async function PUT(
   request: Request,
@@ -8,10 +8,11 @@ export async function PUT(
   try {
     const { id } = await params
     const { name, description, image, sort_order } = await request.json()
-    const db = getDb()
-    db.prepare(
-      'UPDATE services SET name = ?, description = ?, image = ?, sort_order = ? WHERE id = ?'
-    ).run(name, description, image, sort_order, id)
+    const { error } = await supabase
+      .from('services')
+      .update({ name, description, image, sort_order })
+      .eq('id', Number(id))
+    if (error) throw error
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error(error)
@@ -25,8 +26,11 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const db = getDb()
-    db.prepare('DELETE FROM services WHERE id = ?').run(id)
+    const { error } = await supabase
+      .from('services')
+      .delete()
+      .eq('id', Number(id))
+    if (error) throw error
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error(error)

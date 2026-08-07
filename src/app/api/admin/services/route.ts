@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
 export async function GET() {
-  const db = getDb()
-  const services = db
-    .prepare('SELECT * FROM services ORDER BY sort_order ASC')
-    .all()
+  const { data: services, error } = await supabase
+    .from('services')
+    .select('*')
+    .order('sort_order', { ascending: true })
+  if (error) {
+    console.error(error)
+    return NextResponse.json({ error: 'Gagal memuat layanan' }, { status: 500 })
+  }
   return NextResponse.json(services)
 }
 
@@ -15,11 +19,18 @@ export async function POST(request: Request) {
     if (!name || !description) {
       return NextResponse.json({ error: 'Nama dan deskripsi wajib diisi' }, { status: 400 })
     }
-    const db = getDb()
-    const result = db
-      .prepare('INSERT INTO services (name, description, image, sort_order) VALUES (?, ?, ?, ?)')
-      .run(name, description, image || '/images/Features/smaw.png', sort_order || 0)
-    return NextResponse.json({ id: result.lastInsertRowid })
+    const { data, error } = await supabase
+      .from('services')
+      .insert({
+        name,
+        description,
+        image: image || '/images/Features/smaw.png',
+        sort_order: sort_order || 0,
+      })
+      .select('id')
+      .single()
+    if (error) throw error
+    return NextResponse.json({ id: data.id })
   } catch (error) {
     console.error(error)
     return NextResponse.json({ error: 'Gagal menyimpan' }, { status: 500 })
