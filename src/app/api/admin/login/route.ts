@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 import { signToken, verifyPassword, COOKIE_NAME } from '@/lib/auth'
 
 export async function POST(request: Request) {
@@ -13,10 +13,13 @@ export async function POST(request: Request) {
       )
     }
 
-    const db = getDb()
-    const user = db
-      .prepare('SELECT * FROM admin_users WHERE username = ?')
-      .get(username) as { id: number; username: string; password_hash: string } | undefined
+    const { data: user, error } = await supabase
+      .from('admin_users')
+      .select('id, username, password_hash')
+      .eq('username', username)
+      .maybeSingle()
+
+    if (error) throw error
 
     if (!user || !verifyPassword(password, user.password_hash)) {
       return NextResponse.json(
