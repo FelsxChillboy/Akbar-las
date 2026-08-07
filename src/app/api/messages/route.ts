@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
 export async function POST(request: Request) {
   try {
@@ -13,10 +13,16 @@ export async function POST(request: Request) {
       )
     }
 
-    const db = getDb()
-    db.prepare(
-      'INSERT INTO messages (fullname, email, phone, service, waktu, deskripsi) VALUES (?, ?, ?, ?, ?, ?)'
-    ).run(fullname, email, phnumber || null, service || null, waktu || null, deskripsi || null)
+    const { error } = await supabase.from('messages').insert({
+      fullname,
+      email,
+      phone: phnumber || null,
+      service: service || null,
+      waktu: waktu || null,
+      deskripsi: deskripsi || null,
+    })
+
+    if (error) throw error
 
     return NextResponse.json({ success: true })
   } catch (error) {

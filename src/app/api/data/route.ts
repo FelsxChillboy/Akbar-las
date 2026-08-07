@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
+import { supabase } from '@/lib/supabase'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 type ServiceRow = {
   id: number
@@ -17,27 +17,30 @@ type GalleryRow = {
   name: string | null
 }
 
-export const GET = () => {
+export const GET = async () => {
   let ServicesData: { imgSrc: string; heading: string; subheading: string }[]
   let GalleryImagesData: { src: string; name: string }[]
 
   try {
-    const db = getDb()
-    const services = db
-      .prepare('SELECT * FROM services ORDER BY sort_order ASC')
-      .all() as ServiceRow[]
+    const { data: services, error: servicesError } = await supabase
+      .from('services')
+      .select('*')
+      .order('sort_order', { ascending: true })
+    if (servicesError) throw servicesError
 
-    ServicesData = services.map((s) => ({
+    ServicesData = (services as ServiceRow[]).map((s) => ({
       imgSrc: s.image,
       heading: s.name,
       subheading: s.description,
     }))
 
-    const gallery = db
-      .prepare('SELECT * FROM gallery ORDER BY id DESC')
-      .all() as GalleryRow[]
+    const { data: gallery, error: galleryError } = await supabase
+      .from('gallery')
+      .select('*')
+      .order('id', { ascending: false })
+    if (galleryError) throw galleryError
 
-    GalleryImagesData = gallery.map((g) => ({
+    GalleryImagesData = (gallery as GalleryRow[]).map((g) => ({
       src: g.image_url,
       name: g.name || 'Foto',
     }))
