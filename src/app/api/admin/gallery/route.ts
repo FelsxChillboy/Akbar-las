@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
-import { writeFile, mkdir } from 'fs/promises'
+import { supabase } from '@/lib/supabase'
 import path from 'path'
 
 export async function GET() {
-  const db = getDb()
-  const items = db.prepare('SELECT * FROM gallery ORDER BY id DESC').all()
+  const { data: items, error } = await supabase
+    .from('gallery')
+    .select('*')
+    .order('id', { ascending: false })
+  if (error) {
+    console.error(error)
+    return NextResponse.json({ error: 'Gagal memuat galeri' }, { status: 500 })
+  }
   return NextResponse.json(items)
 }
 
@@ -21,22 +26,25 @@ export async function POST(request: Request) {
 
     const ext = path.extname(file.name) || '.jpeg'
     const filename = `gallery-${Date.now()}${ext}`
-    const dir = path.join(process.cwd(), 'public', 'images', 'Gallery')
+    const buffer = Buffer.from(await file.arrayBuffer())
 
-    await mkdir(dir, { recursive: true })
+    const { error: uploadError } = await supabase.storage
+      .from('gallery')
+      .upload(filename, buffer, {
+        contentType: file.type || 'image/jpeg',
+      })
+    if (uploadError) throw uploadError
 
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
-    await writeFile(path.join(dir, filename), buffer)
+    const imageUrl = supabase.storage.from('gallery').getPublicUrl(filename).data.publicUrl
 
-    const imageUrl = `/images/Gallery/${filename}`
+    const { data, error } = await supabase
+      .from('gallery')
+      .insert({ image_url: imageUrl, name })
+      .select('id, image_url')
+      .single()
+    if (error) throw error
 
-    const db = getDb()
-    const result = db
-      .prepare('INSERT INTO gallery (image_url, name) VALUES (?, ?)')
-      .run(imageUrl, name)
-
-    return NextResponse.json({ id: result.lastInsertRowid, image_url: imageUrl })
+    return NextResponse.json({ id: data.id, image_url: data.image_url })
   } catch (error) {
     console.error(error)
     return NextResponse.json({ error: 'Gagal upload' }, { status: 500 })

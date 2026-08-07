@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getDb } from '@/lib/db'
-import { unlink } from 'fs/promises'
-import path from 'path'
+import { supabase } from '@/lib/supabase'
 
 export async function DELETE(
   _request: Request,
@@ -9,21 +7,28 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const db = getDb()
 
-    const item = db.prepare('SELECT * FROM gallery WHERE id = ?').get(id) as { image_url: string } | undefined
+    const { data: item, error: findError } = await supabase
+      .from('gallery')
+      .select('*')
+      .eq('id', Number(id))
+      .maybeSingle()
+    if (findError) throw findError
     if (!item) {
       return NextResponse.json({ error: 'Tidak ditemukan' }, { status: 404 })
     }
 
-    const filePath = path.join(process.cwd(), 'public', item.image_url)
-    try {
-      await unlink(filePath)
-    } catch {
-      // file might not exist, ignore
+    const fileName = item.image_url.split('/').pop() as string
+    if (fileName) {
+      await supabase.storage.from('gallery').remove([fileName])
     }
 
-    db.prepare('DELETE FROM gallery WHERE id = ?').run(id)
+    const { error: deleteError } = await supabase
+      .from('gallery')
+      .delete()
+      .eq('id', Number(id))
+    if (deleteError) throw deleteError
+
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error(error)
